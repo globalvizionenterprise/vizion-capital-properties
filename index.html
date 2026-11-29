@@ -100,6 +100,27 @@
   .scard b{font:700 15.5px Oxanium;color:var(--gold2)}
   .card img.thumb{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:12px;display:block}
   .detailimg{width:100%;height:260px;object-fit:cover;border-radius:12px;margin-bottom:14px;display:block}
+
+  /* ——— Cinematic motion layer ——— */
+  .thumbw{overflow:hidden;border-radius:10px;margin-bottom:12px}
+  .thumbw img.thumb{margin-bottom:0;border-radius:0;transition:transform .9s cubic-bezier(.16,.7,.2,1)}
+  .card:hover .thumbw img.thumb{transform:scale(1.08)}
+  .strip figure img,.scard img{transition:transform .9s cubic-bezier(.16,.7,.2,1)}
+  .strip figure:hover img,.scard:hover img{transform:scale(1.07)}
+  .imgwrap{overflow:hidden;border-radius:12px;margin-bottom:14px}
+  .imgwrap .detailimg{margin-bottom:0;border-radius:0;animation:kb 24s ease-in-out infinite alternate}
+  @keyframes kb{from{transform:scale(1)}to{transform:scale(1.06)}}
+  .rv{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .8s cubic-bezier(.16,.7,.2,1),transform .8s cubic-bezier(.16,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .view.on{animation:viewIn .55s cubic-bezier(.16,.7,.2,1)}
+  @keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  video.heroimg{background:#000}
+  .tourvid{width:100%;border-radius:12px;border:1px solid var(--line);display:block;background:#000;aspect-ratio:16/9}
+  .tourtag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:#3a2c07;color:var(--gold2);margin-bottom:10px}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    .rv{opacity:1;transform:none}
+  }
   @media(max-width:560px){.strip{grid-template-columns:1fr}.strip img{height:150px}.heroimg{height:210px}}
   @media(max-width:560px){.hero h1{font-size:27px}.brand{font-size:22px}}
 </style>
@@ -128,7 +149,10 @@
   <section class="panel" style="margin-top:18px">
     <h2 style="margin-top:0">Vizion Capital <em>Properties</em></h2>
     <p class="sub" style="margin-bottom:14px">Real estate wholesaling, Brooklyn / New York City — a Global Vizion Enterprise company. We connect motivated sellers with ready cash buyers: fair offers, fast answers, no repairs, no showings, no bank delays.</p>
-    <img class="heroimg" src="https://images.pexels.com/photos/1438832/pexels-photo-1438832.jpeg?cs=tinysrgb&dpr=1&w=1600" alt="Homes Vizion Capital Properties buys and sells">
+    <video class="heroimg" autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/1438832/pexels-photo-1438832.jpeg?cs=tinysrgb&dpr=1&w=1600" aria-label="Cinematic property tour footage from Vizion Capital Properties">
+      <source src="https://vcp-alpha.vercel.app/media/hero-loop.mp4" type="video/mp4">
+      <img src="https://images.pexels.com/photos/1438832/pexels-photo-1438832.jpeg?cs=tinysrgb&dpr=1&w=1600" alt="Homes Vizion Capital Properties buys and sells">
+    </video>
     <div class="strip">
       <figure><img src="https://images.pexels.com/photos/4832530/pexels-photo-4832530.jpeg?cs=tinysrgb&dpr=1&w=900" alt="Single-family house"><figcaption>Houses</figcaption></figure>
       <figure><img src="https://images.pexels.com/photos/36712685/pexels-photo-36712685/free-photo-of-colorful-urban-architecture-against-blue-sky.jpeg?cs=tinysrgb&dpr=1&w=900" alt="Multi-family buildings"><figcaption>Buildings</figcaption></figure>
@@ -154,8 +178,19 @@
     <p class="sub" style="margin-top:12px">Brooklyn, NY · A Global Vizion Enterprise Company · <a href="https://globalvizionent.com">globalvizionent.com</a></p>
   </section>
 
+  <!-- FEATURED PROPERTY TOUR -->
+  <section class="panel rv">
+    <span class="tourtag">Featured property tour</span>
+    <h2 style="margin-top:0">2202 Burnett St — <em>Brooklyn, NY</em></h2>
+    <p class="sub" style="margin-bottom:12px">Marine Park · 6 bed · 3 bath. Walk the whole house the way our cash buyers do — exterior, living spaces, kitchens, baths and the aerial, in one cinematic pass.</p>
+    <video class="tourvid" controls preload="none" playsinline poster="https://vcp-alpha.vercel.app/media/burnett-poster.jpg">
+      <source src="https://vcp-alpha.vercel.app/media/burnett-tour.mp4" type="video/mp4">
+    </video>
+    <p class="sub" style="margin-top:12px">Buying or selling in Brooklyn? <a href="tel:+17184156422">Call 718-415-6422</a> — cash offers, as-is, fast close.</p>
+  </section>
+
   <!-- WHAT WE BUY + SERVICES -->
-  <section class="panel">
+  <section class="panel rv">
     <h2 style="margin-top:0">What We <em>Buy</em></h2>
     <p class="sub">Any condition, any situation — if you need it sold, we want the conversation.</p>
     <div class="showcase">
@@ -340,8 +375,8 @@ function renderDeals(){
   const s = $("sort").value;
   list.sort((a,b) => s==="spread" ? spread(b)-spread(a) : s==="pct" ? (spread(b)/b.value)-(spread(a)/a.value) : a.price-b.price);
   $("grid").innerHTML = list.map(d => `
-    <article class="card" onclick="openDeal(${d.id})">
-      <img class="thumb" src="${PHOTOS[(d.id-1)%PHOTOS.length]}" alt="Property in ${d.city}, ${d.st}" loading="lazy">
+    <article class="card rv" onclick="openDeal(${d.id})">
+      <div class="thumbw"><img class="thumb" src="${PHOTOS[(d.id-1)%PHOTOS.length]}" alt="Property in ${d.city}, ${d.st}" loading="lazy"></div>
       <span class="type ${d.type.split(' ')[0].toLowerCase()}">${d.type}</span>
       <div class="addr">${d.addr}</div>
       <div class="city">${d.city}, ${d.st}</div>
@@ -356,12 +391,13 @@ function renderDeals(){
   $("stat-count").textContent = DEALS.length;
   $("stat-spread").textContent = money(DEALS.reduce((a,d)=>a+spread(d),0));
   $("stat-buyers").textContent = BUYERS.length;
+  observeReveals();
 }
 function openDeal(id){
   curDeal = DEALS.find(d => d.id===id);
   const d = curDeal;
   $("detail").innerHTML = `
-    <img class="detailimg" src="${PHOTOS[(d.id-1)%PHOTOS.length]}" alt="Property in ${d.city}, ${d.st}">
+    <div class="imgwrap"><img class="detailimg" src="${PHOTOS[(d.id-1)%PHOTOS.length]}" alt="Property in ${d.city}, ${d.st}"></div>
     <span class="type ${d.type.split(' ')[0].toLowerCase()}">${d.type}</span>
     <h2>${d.addr}</h2>
     <p class="sub">${d.city}, ${d.st} — ${d.beds} bd · ${d.baths} ba · ${d.sqft.toLocaleString()} sqft · ${d.dom} days listed</p>
@@ -463,6 +499,30 @@ function renderDossierList(){
   $("dossier-list").innerHTML = keys.length ? keys.map(k=>{ const d=all[k]; const done=Object.keys(d.checks||{}).length; return `<div>${d.addr}, ${d.city} ${d.state} — ${done}/7 checks recorded</div>`; }).join("") : "No dossiers yet. Run the first property above.";
 }
 renderDossierList();
+
+/* ——— Cinematic motion: scroll reveals + hero video power saving ——— */
+const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealIO = ("IntersectionObserver" in window) ? new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); } });
+}, {threshold: 0.12, rootMargin: "0px 0px -6% 0px"}) : null;
+function observeReveals(){
+  document.querySelectorAll(".rv:not(.in)").forEach((el, i) => {
+    el.style.transitionDelay = Math.min(i % 6, 5) * 70 + "ms";
+    if (RM || !revealIO) el.classList.add("in"); else revealIO.observe(el);
+  });
+}
+document.querySelectorAll(".panel, .strip figure, .hero").forEach(el => el.classList.add("rv"));
+const heroVid = document.querySelector("video.heroimg");
+if (heroVid) {
+  if (RM) { heroVid.removeAttribute("autoplay"); heroVid.pause(); }
+  else if ("IntersectionObserver" in window) {
+    new IntersectionObserver(es => { es.forEach(e => {
+      if (e.isIntersecting) { heroVid.play().catch(() => {}); } else { heroVid.pause(); }
+    }); }, {threshold: 0.08}).observe(heroVid);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) heroVid.pause(); });
+  }
+}
+observeReveals();
 </script>
 </body>
 </html>
