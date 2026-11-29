@@ -358,6 +358,18 @@ const $ = id => document.getElementById(id);
 const money = n => "$" + Math.round(n).toLocaleString("en-US");
 const spread = d => d.value - d.price;
 
+/* ——— Cinematic motion: scroll reveals (defined early — renderDeals calls it) ——— */
+const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealIO = ("IntersectionObserver" in window) ? new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); } });
+}, {threshold: 0.12, rootMargin: "0px 0px -6% 0px"}) : null;
+function observeReveals(){
+  document.querySelectorAll(".rv:not(.in)").forEach((el, i) => {
+    el.style.transitionDelay = Math.min(i % 6, 5) * 70 + "ms";
+    if (RM || !revealIO) el.classList.add("in"); else revealIO.observe(el);
+  });
+}
+
 function show(v){
   ["deals","detail","buyers","how"].forEach(x => $("view-"+x).classList.toggle("on", x===v));
   ["deals","buyers","how","research"].forEach(x => { const b=$("nav-"+x); if(b) b.classList.toggle("on", x===v || (v==="detail"&&x==="deals")); });
@@ -500,17 +512,7 @@ function renderDossierList(){
 }
 renderDossierList();
 
-/* ——— Cinematic motion: scroll reveals + hero video power saving ——— */
-const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const revealIO = ("IntersectionObserver" in window) ? new IntersectionObserver(es => {
-  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); } });
-}, {threshold: 0.12, rootMargin: "0px 0px -6% 0px"}) : null;
-function observeReveals(){
-  document.querySelectorAll(".rv:not(.in)").forEach((el, i) => {
-    el.style.transitionDelay = Math.min(i % 6, 5) * 70 + "ms";
-    if (RM || !revealIO) el.classList.add("in"); else revealIO.observe(el);
-  });
-}
+/* ——— Cinematic motion: reveal targets + hero video power saving ——— */
 document.querySelectorAll(".panel, .strip figure, .hero").forEach(el => el.classList.add("rv"));
 const heroVid = document.querySelector("video.heroimg");
 if (heroVid) {
