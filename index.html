@@ -117,6 +117,42 @@
   video.heroimg{background:#000}
   .tourvid{width:100%;border-radius:12px;border:1px solid var(--line);display:block;background:#000;aspect-ratio:16/9}
   .tourtag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:#3a2c07;color:var(--gold2);margin-bottom:10px}
+
+  /* ——— Cinematic hero: full-bleed background video + 3D layered depth ——— */
+  .cinehero{position:relative;width:100vw;margin-left:calc(50% - 50vw);min-height:600px;height:88vh;max-height:840px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;background:#000;isolation:isolate}
+  .cinebg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .cinegrade{position:absolute;inset:0;z-index:1;background:radial-gradient(120% 90% at 50% 30%,transparent 40%,rgba(0,0,0,.55) 100%),linear-gradient(180deg,rgba(10,10,12,.66) 0%,rgba(10,10,12,.34) 38%,rgba(10,10,12,.55) 68%,var(--bg) 100%)}
+  .cinegrade::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 42%,rgba(212,175,55,.10),transparent 70%)}
+  .cinestage{position:relative;z-index:2;perspective:1100px;padding:0 18px;max-width:920px}
+  .cineinner{transform-style:preserve-3d;will-change:transform}
+  .plx{will-change:transform;transform-style:preserve-3d}
+  .z{transform-style:preserve-3d}
+  .z1{transform:translateZ(28px)} .z2{transform:translateZ(58px)} .z3{transform:translateZ(42px)}
+  .cine-eyebrow{color:var(--gold2);font:700 12.5px Inter;letter-spacing:.34em;text-transform:uppercase;text-shadow:0 2px 18px rgba(0,0,0,.8)}
+  .cinehero h1{font-size:58px;line-height:1.06;font-weight:800;margin-top:16px;text-shadow:0 6px 34px rgba(0,0,0,.85),0 2px 6px rgba(0,0,0,.9)}
+  .cinehero h1 em{color:var(--gold);font-style:normal;text-shadow:0 0 26px rgba(212,175,55,.35),0 6px 34px rgba(0,0,0,.85)}
+  .goldrule{width:210px;height:3px;margin:22px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent);box-shadow:0 0 18px rgba(212,175,55,.55)}
+  .cine-sub{color:#e8e5da;margin:20px auto 0;max-width:620px;font-size:16.5px;line-height:1.6;text-shadow:0 2px 14px rgba(0,0,0,.9)}
+  .cine-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+  .cine-cta .btn{box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 1px rgba(241,210,122,.25)}
+  .cine-scroll{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:2;color:var(--dim);font-size:11px;letter-spacing:.28em;text-transform:uppercase;animation:bob 2.6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+
+  /* ——— Deal cards: 3D tilt light + continuous sheen sweep ——— */
+  .card{position:relative;overflow:hidden;transform-style:preserve-3d}
+  .card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(241,210,122,.13),transparent 65%);z-index:1}
+  .card:hover::before{opacity:1}
+  .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;background:linear-gradient(105deg,transparent 42%,rgba(241,210,122,.09) 50%,transparent 58%);transform:translateX(-130%);animation:sheen 9s ease-in-out infinite;animation-delay:var(--shd,0s)}
+  @keyframes sheen{0%{transform:translateX(-130%)}16%{transform:translateX(130%)}100%{transform:translateX(130%)}}
+
+  /* ——— Featured tour: cinema screen frame with depth ——— */
+  .cineframe{position:relative;border-radius:16px;padding:16px;background:linear-gradient(180deg,#08080a,#15151b 55%,#0a0a0d);border:1px solid #34343f;box-shadow:0 34px 70px rgba(0,0,0,.65),0 10px 24px rgba(0,0,0,.5),inset 0 0 0 1px rgba(212,175,55,.28),inset 0 1px 0 rgba(241,210,122,.18);transform-style:preserve-3d}
+  .cineframe::before{content:"";position:absolute;inset:7px;border-radius:11px;border:1px solid rgba(212,175,55,.20);pointer-events:none}
+  .cineframe::after{content:"";position:absolute;left:16px;right:16px;top:42px;height:38%;border-radius:12px 12px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.05),transparent);pointer-events:none}
+  .cineframe .tourvid{border:none;border-radius:8px;position:relative;z-index:1}
+  .cinebars{display:flex;justify-content:space-between;align-items:center;padding:2px 6px 10px;color:var(--dim);font:700 10.5px Inter;letter-spacing:.26em;text-transform:uppercase}
+  .cinebars b{color:var(--gold2)}
+  @media(max-width:860px){.cinehero h1{font-size:38px}.cinehero{min-height:520px;height:78vh}.cine-sub{font-size:15px}}
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
     .rv{opacity:1;transform:none}
@@ -145,14 +181,32 @@
 </header>
 
 <main class="wrap">
+  <!-- CINEMATIC HERO — Burnett tour as the living background -->
+  <section class="cinehero" id="cinehero">
+    <video class="cinebg" id="cinebg" autoplay muted loop playsinline preload="auto" poster="https://vcp-alpha.vercel.app/media/burnett-poster.jpg" aria-label="Cinematic tour of 2202 Burnett St, Brooklyn, playing behind the Vizion Capital Properties headline">
+      <source src="https://vcp-alpha.vercel.app/media/burnett-bg.mp4" type="video/mp4">
+      <img src="https://vcp-alpha.vercel.app/media/burnett-poster.jpg" alt="2202 Burnett St, Brooklyn — a Vizion Capital Properties featured property">
+    </video>
+    <div class="cinegrade"></div>
+    <div class="cinestage">
+      <div class="cineinner" id="cineinner">
+        <div class="plx" data-rate="0.10"><div class="cine-eyebrow z z1">Vizion Capital Properties · A Global Vizion Enterprise Company</div></div>
+        <div class="plx" data-rate="0.24"><h1 class="z z2">We buy houses.<br><em>Cash. As-is. Fast.</em></h1></div>
+        <div class="plx" data-rate="0.16"><div class="goldrule z z3"></div></div>
+        <div class="plx" data-rate="0.07"><p class="cine-sub z z1">Brooklyn / New York City real estate wholesaling — fair offers, fast answers, no repairs, no showings, no bank delays. Behind this headline: 2202 Burnett St, Brooklyn, shot the way our buyers walk it.</p></div>
+        <div class="plx" data-rate="0.18"><div class="cine-cta z z3">
+          <a class="btn" href="tel:+17184156422" style="text-decoration:none">Call 718-415-6422</a>
+          <a class="btn ghost" href="#view-deals" onclick="show('deals');document.getElementById('view-deals').scrollIntoView({behavior:'smooth'});return false;" style="text-decoration:none">Browse the deals</a>
+        </div></div>
+      </div>
+    </div>
+    <div class="cine-scroll">Scroll</div>
+  </section>
+
   <!-- BUSINESS FRONT -->
   <section class="panel" style="margin-top:18px">
     <h2 style="margin-top:0">Vizion Capital <em>Properties</em></h2>
     <p class="sub" style="margin-bottom:14px">Real estate wholesaling, Brooklyn / New York City — a Global Vizion Enterprise company. We connect motivated sellers with ready cash buyers: fair offers, fast answers, no repairs, no showings, no bank delays.</p>
-    <video class="heroimg" autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/1438832/pexels-photo-1438832.jpeg?cs=tinysrgb&dpr=1&w=1600" aria-label="Cinematic property tour footage from Vizion Capital Properties">
-      <source src="https://vcp-alpha.vercel.app/media/hero-loop.mp4" type="video/mp4">
-      <img src="https://images.pexels.com/photos/1438832/pexels-photo-1438832.jpeg?cs=tinysrgb&dpr=1&w=1600" alt="Homes Vizion Capital Properties buys and sells">
-    </video>
     <div class="strip">
       <figure><img src="https://images.pexels.com/photos/4832530/pexels-photo-4832530.jpeg?cs=tinysrgb&dpr=1&w=900" alt="Single-family house"><figcaption>Houses</figcaption></figure>
       <figure><img src="https://images.pexels.com/photos/36712685/pexels-photo-36712685/free-photo-of-colorful-urban-architecture-against-blue-sky.jpeg?cs=tinysrgb&dpr=1&w=900" alt="Multi-family buildings"><figcaption>Buildings</figcaption></figure>
@@ -183,9 +237,12 @@
     <span class="tourtag">Featured property tour</span>
     <h2 style="margin-top:0">2202 Burnett St — <em>Brooklyn, NY</em></h2>
     <p class="sub" style="margin-bottom:12px">Marine Park · 6 bed · 3 bath. Walk the whole house the way our cash buyers do — exterior, living spaces, kitchens, baths and the aerial, in one cinematic pass.</p>
-    <video class="tourvid" controls preload="none" playsinline poster="https://vcp-alpha.vercel.app/media/burnett-poster.jpg">
-      <source src="https://vcp-alpha.vercel.app/media/burnett-tour.mp4" type="video/mp4">
-    </video>
+    <div class="cineframe" id="tourframe">
+      <div class="cinebars"><span>VCP Cinema</span><b>Featured Tour</b><span>Brooklyn, NY</span></div>
+      <video class="tourvid" controls preload="none" playsinline poster="https://vcp-alpha.vercel.app/media/burnett-poster.jpg">
+        <source src="https://vcp-alpha.vercel.app/media/burnett-tour.mp4" type="video/mp4">
+      </video>
+    </div>
     <p class="sub" style="margin-top:12px">Buying or selling in Brooklyn? <a href="tel:+17184156422">Call 718-415-6422</a> — cash offers, as-is, fast close.</p>
   </section>
 
@@ -386,8 +443,8 @@ function renderDeals(){
     (!q || (d.city+" "+d.st).toLowerCase().includes(q) || d.addr.toLowerCase().includes(q)));
   const s = $("sort").value;
   list.sort((a,b) => s==="spread" ? spread(b)-spread(a) : s==="pct" ? (spread(b)/b.value)-(spread(a)/a.value) : a.price-b.price);
-  $("grid").innerHTML = list.map(d => `
-    <article class="card rv" onclick="openDeal(${d.id})">
+  $("grid").innerHTML = list.map((d, i) => `
+    <article class="card rv" style="--shd:${(i % 6) * 1.4}s" onclick="openDeal(${d.id})">
       <div class="thumbw"><img class="thumb" src="${PHOTOS[(d.id-1)%PHOTOS.length]}" alt="Property in ${d.city}, ${d.st}" loading="lazy"></div>
       <span class="type ${d.type.split(' ')[0].toLowerCase()}">${d.type}</span>
       <div class="addr">${d.addr}</div>
@@ -512,17 +569,83 @@ function renderDossierList(){
 }
 renderDossierList();
 
-/* ——— Cinematic motion: reveal targets + hero video power saving ——— */
+/* ——— Cinematic motion: reveal targets ——— */
 document.querySelectorAll(".panel, .strip figure, .hero").forEach(el => el.classList.add("rv"));
-const heroVid = document.querySelector("video.heroimg");
-if (heroVid) {
-  if (RM) { heroVid.removeAttribute("autoplay"); heroVid.pause(); }
+
+/* ——— Cinematic hero: background video power saving ——— */
+const bgVid = document.getElementById("cinebg");
+if (bgVid) {
+  if (RM) { bgVid.removeAttribute("autoplay"); bgVid.pause(); }
   else if ("IntersectionObserver" in window) {
     new IntersectionObserver(es => { es.forEach(e => {
-      if (e.isIntersecting) { heroVid.play().catch(() => {}); } else { heroVid.pause(); }
-    }); }, {threshold: 0.08}).observe(heroVid);
-    document.addEventListener("visibilitychange", () => { if (document.hidden) heroVid.pause(); });
+      if (e.isIntersecting) { bgVid.play().catch(() => {}); } else { bgVid.pause(); }
+    }); }, {threshold: 0.05}).observe(bgVid);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) bgVid.pause(); });
   }
+}
+
+/* ——— Hero depth: scroll parallax layers + cursor 3D (desktop, motion-safe) ——— */
+const heroEl = document.getElementById("cinehero"), cineInner = document.getElementById("cineinner");
+const finePtr = window.matchMedia("(pointer: fine)").matches;
+if (heroEl && cineInner && !RM) {
+  const layers = heroEl.querySelectorAll(".plx");
+  let ticking = false;
+  function par(){
+    const r = heroEl.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < window.innerHeight) {
+      const p = Math.max(0, -r.top);
+      layers.forEach(l => { l.style.transform = "translate3d(0," + (p * parseFloat(l.dataset.rate)).toFixed(1) + "px,0)"; });
+    }
+    ticking = false;
+  }
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(par); } }, {passive: true});
+  par();
+  if (finePtr) {
+    let tx = 0, ty = 0, cx = 0, cy = 0;
+    heroEl.addEventListener("pointermove", e => {
+      const r = heroEl.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 5;
+      ty = ((e.clientY - r.top) / r.height - 0.5) * -4;
+    });
+    heroEl.addEventListener("pointerleave", () => { tx = 0; ty = 0; });
+    (function anim(){
+      cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+      cineInner.style.transform = "rotateY(" + cx.toFixed(2) + "deg) rotateX(" + cy.toFixed(2) + "deg)";
+      requestAnimationFrame(anim);
+    })();
+  }
+}
+
+/* ——— Deal cards + tour frame: 3D tilt with cursor light (desktop, motion-safe) ——— */
+if (!RM && finePtr) {
+  const tilt = (el, max) => {
+    let raf = null;
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      el.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+      el.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        el.style.transition = "transform .12s ease-out";
+        el.style.transform = "perspective(950px) rotateX(" + ((0.5 - py) * max).toFixed(2) + "deg) rotateY(" + ((px - 0.5) * max).toFixed(2) + "deg) translateY(-2px)";
+        raf = null;
+      });
+    });
+    el.addEventListener("pointerleave", () => {
+      el.style.transition = "transform .55s cubic-bezier(.16,.7,.2,1)";
+      el.style.transform = "";
+    });
+  };
+  const gridEl = document.getElementById("grid");
+  if (gridEl) {
+    gridEl.addEventListener("pointerover", e => {
+      const c = e.target.closest(".card");
+      if (c && !c.dataset.tilt) { c.dataset.tilt = "1"; tilt(c, 5); }
+    });
+  }
+  const tourFrame = document.getElementById("tourframe");
+  if (tourFrame) tilt(tourFrame, 2.2);
 }
 observeReveals();
 </script>
